@@ -1,0 +1,71 @@
+*|HEADER TEST_DESIGN
+.DESIGN TEST_DESIGN
+.DATE 2024-01-15
+.UNITS 1.0E-9
+
+*=======================================================================
+*|I Section - All devices are FLAT (no nesting)
+*|I
+* Instance: hierarchy.cell_name D G S B model L= W= nfin=
+
+TOP.DEC.XDIN<0>.DLAT.M1  TOP.DEC.XDIN<0>.DLAT.M1:D  TOP.DEC.XDIN<0>.DLAT.M1:G  VSS  VSS  plvt075_ckt L=9e-09 W=3.8e-08 nfin=2
+TOP.DEC.XDIN<0>.DLAT.M2  TOP.DEC.XDIN<0>.DLAT.M2:D  TOP.DEC.XDIN<0>.DLAT.M2:G  VDD  VDD  plvt075_ckt L=9e-09 W=3.8e-08 nfin=2
+TOP.DEC.XDIN<0>.DLAT.M3  TOP.DEC.XDIN<0>.DLAT.M3:D  TOP.DEC.XDIN<0>.DLAT.M3:G  VDD  VDD  plvt075_ckt L=9e-09 W=3.8e-08 nfin=2
+
+* Multi-finger devices (aggregated after parsing)
+TOP.DEC.XDIN<0>.DLAT.MMM5@1  TOP.DEC.XDIN<0>.DLAT.MMM5:D  TOP.DEC.XDIN<0>.DLAT.MMM5:G  VDD  VSS  plvt075_ckt L=9e-09 W=3.8e-08 nfin=2
+TOP.DEC.XDIN<0>.DLAT.MMM5@2  TOP.DEC.XDIN<0>.DLAT.MMM5:D  TOP.DEC.XDIN<0>.DLAT.MMM5:G  VDD  VSS  plvt075_ckt L=9e-09 W=3.8e-08 nfin=2
+TOP.DEC.XDIN<0>.DLAT.MMM5@3  TOP.DEC.XDIN<0>.DLAT.MMM5:D  TOP.DEC.XDIN<0>.DLAT.MMM5:G  VDD  VSS  plvt075_ckt L=9e-09 W=3.8e-08 nfin=2
+
+* Another sub-module
+TOP.DEC.XDIN<1>.DLAT.M1  TOP.DEC.XDIN<1>.DLAT.M1:D  TOP.DEC.XDIN<1>.DLAT.M1:G  VSS  VSS  plvt075_ckt L=9e-09 W=3.8e-08 nfin=2
+TOP.DEC.XDIN<1>.DLAT.M2  TOP.DEC.XDIN<1>.DLAT.M2:D  TOP.DEC.XDIN<1>.DLAT.M2:G  VDD  VDD  plvt075_ckt L=9e-09 W=3.8e-08 nfin=2
+
+* Sense amplifier
+TOP.SENSEAMP.S1  TOP.SENSEAMP.S1:D  TOP.SENSEAMP.S1:G  VDD  VSS  pfet L=28e-9 W=100e-9 nfin=1
+TOP.SENSEAMP.S2  TOP.SENSEAMP.S2:D  TOP.SENSEAMP.S2:G  VDD  VSS  pfet L=28e-9 W=100e-9 nfin=1
+TOP.SENSEAMP.S3  TOP.SENSEAMP.S3:D  TOP.SENSEAMP.S3:G  VSS  VSS  nfet L=28e-9 W=60e-9 nfin=1
+
+* Row decoder
+TOP.ROW.DEC.D1  TOP.ROW.DEC.D1:D  TOP.ROW.DEC.D1:G  VDD  VSS  nfet L=28e-9 W=60e-9 nfin=1
+TOP.ROW.DEC.D2  TOP.ROW.DEC.D2:D  TOP.ROW.DEC.D2:G  VDD  VSS  nfet L=28e-9 W=60e-9 nfin=1
+
+*=======================================================================
+*|NET Section - Net capacitance annotations
+*|NET TOP.VDD 0.023pF
+*|NET TOP.VSS 0.018pF
+*|NET TOP.WL 0.005pF
+*|NET TOP.BL 0.003pF
+*|NET TOP.BLB 0.003pF
+*|NET TOP.SENSE 0.001pF
+
+* RC parasitics following *|NET
+Cg1_1 TOP.BL:0 0 1.5e-10
+Cg1_2 TOP.BLB:0 0 1.5e-10
+Cc3_1 TOP.WL1:2 TOP.WL2:1 4.3e-7
+R1_1 TOP.WL:1 TOP.WL:2 25.22
+
+*=======================================================================
+*|R - Resistor parasitics
+R1 TOP.VDD TOP.VDD_INT 0.5
+R2 TOP.VSS TOP.VSS_INT 0.3
+R3 TOP.WL TOP.WL_INT 0.8
+
+*=======================================================================
+*|C - Capacitor parasitics
+C1 TOP.VDD TOP.VSS 1.5e-12
+C2 TOP.WL TOP.VSS 0.8e-12
+C3 TOP.BL TOP.VSS 0.5e-12
+C4 TOP.BLB TOP.VSS 0.5e-12
+
+*=======================================================================
+*|P - External pins
+*|P 1 TOP.VDD power
+*|P 2 TOP.VSS ground
+*|P 3 TOP.WL input
+*|P 4 TOP.BL inout
+*|P 5 TOP.BLB inout
+*|P 6 TOP.SENSE output
+
+.NET END
+.END
