@@ -2,7 +2,7 @@
 
 ## 项目概述
 
-基于DSPF(Detailed SIM)格式的后仿网表裁剪工具，通过GCN实现冗余子图识别和网表精简，保持时序相关性(<2%误差)。
+基于DSPF(Detailed Standard Parasitic Format,DSPF)格式的后仿网表裁剪工具，通过GCN实现冗余子图识别和网表精简，保持时序相关性(<2%误差)。
 
 ### 核心功能
 
@@ -52,7 +52,7 @@ spf_pruning/
 
 #### 功能说明
 
-解析IEEE 1484.14.3格式的DSPF文件，提取：
+解析Detailed Standard Parasitic Format,DSPF文件，提取：
 - 所有device实例（扁平排列，无嵌套）
 - 层次结构通过instance name中的`.`体现
 - 多finger器件（`@1`, `@2`, `@3`）自动聚合
